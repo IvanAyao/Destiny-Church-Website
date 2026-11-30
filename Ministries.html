@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Destiny Church · Connect</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Destiny Church: a church for students, young professionals and anyone figuring out life with Jesus. Quezon City + 9 locations.">
+<link rel="icon" href="assets/logo.webp">
+<style>x-dc{display:none}
+@media (max-width: 900px){
+[data-nav-toggle]{display:inline-flex !important}
+[data-nav-util],[data-nav-cta]{display:none !important}
+[data-nav-links]{display:none !important;order:3;flex:1 1 100% !important;flex-direction:column !important;align-items:stretch !important;padding:8px 0 12px}
+[data-nav-links][data-open="true"]{display:flex !important}
+[data-nav-links] > a,[data-nav-links] > div > button{width:100%;justify-content:space-between;font-size:18px !important;min-height:52px !important}
+[data-nav-drop]{position:static !important;transform:none !important;width:auto !important;box-shadow:none !important;margin-top:4px}
+}</style>
+<script src="assets/vendor/react.production.min.js"></script>
+<script src="assets/vendor/react-dom.production.min.js"></script>
+<script src="assets/dc-runtime.js" defer></script>
+</head>
+<body>
+<template data-dc><x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#B93D12}a:hover{color:#8A2D0D}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #15110F; background: #FFFFFF;">
+  <dc-import name="Header" active="connect" hint-size="100%,116px"></dc-import>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between;">
+    <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 16px;">
+      <span style="font-size: 14px; color: #5F5753;"><a href="index.html" style="color: #5F5753;">Home</a> / Connect</span>
+      <h1 style="margin: 0; font-size: clamp(44px, 6vw, 80px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98;">Church is better <span style="color: #D2461C;">together.</span></h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 560px; color: #5F5753;">Whatever your season, school, job or family, there's a place for you to belong, grow and serve.</p>
+    </div>
+    <div role="group" aria-label="Filter by season of life" style="flex: 0 1 auto; display: flex; gap: 8px; flex-wrap: wrap;">
+      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+        <button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 104px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px;">
+      <sc-for list="{{ list }}" as="m" hint-placeholder-count="6">
+        <a href="{{ m.href }}" style="text-decoration: none; color: #15110F; background: #FFFFFF; border: 1px solid #EDE7E3; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column;">
+          <img src="{{ m.img }}" alt="" style="width: 100%; height: 240px; object-fit: cover; display: block;">
+          <span style="padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 10px;">
+            <span style="align-self: flex-start; background: #FFF0EA; color: #B93D12; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em;">{{ m.tag }}</span>
+            <strong style="font-size: 23px; letter-spacing: -0.02em;">{{ m.name }}</strong>
+            <span style="font-size: 15px; line-height: 1.6; color: #5F5753;">{{ m.text }}</span>
+            <span style="font-size: 15px; font-weight: 700; color: #B93D12; padding-top: 4px;">{{ m.cta }} →</span>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="background: #FAF7F5;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 56px;">
+      <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px;">
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #B93D12;">SERVE</span>
+        <h2 style="margin: 0; font-size: clamp(34px, 4vw, 52px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.04;">Join a team. Use your gifts.</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5F5753;">Designers, musicians, coders, hosts and planners: Sundays happen because of volunteers like you. Pick what interests you and a team leader will reach out.</p>
+        <img src="assets/workshop.jpg" alt="Volunteers in a training session" style="width: 100%; height: 260px; object-fit: cover; border-radius: 24px;">
+      </div>
+      <div style="flex: 1 1 460px; background: #FFFFFF; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 20px;">
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ send }}" style="display: flex; flex-direction: column; gap: 20px;">
+            <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px;">
+              <legend style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">I'm interested in…</legend>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <sc-for list="{{ teams }}" as="t" hint-placeholder-count="8">
+                  <button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.toggle }}" style="{{ t.style }}">{{ t.label }}</button>
+                </sc-for>
+              </div>
+            </fieldset>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600;">Full name<input type="text" required placeholder="Juan dela Cruz" style="min-height: 50px; border: 1.5px solid #E2D9D3; border-radius: 14px; padding: 0 14px; font: inherit; font-size: 16px;"></label>
+              <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600;">Mobile number<input type="tel" required placeholder="09XX XXX XXXX" style="min-height: 50px; border: 1.5px solid #E2D9D3; border-radius: 14px; padding: 0 14px; font: inherit; font-size: 16px;"></label>
+            </div>
+            <button type="submit" style="align-self: flex-start; min-height: 52px; padding: 0 28px; border-radius: 999px; border: none; background: #D2461C; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer;">Send ({{ count }} selected)</button>
+          </form>
+        </sc-if>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 20px 0;">
+            <span style="width: 56px; height: 56px; border-radius: 50%; background: #FFF0EA; display: flex; align-items: center; justify-content: center;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D2461C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+            <strong style="font-size: 26px; letter-spacing: -0.02em;">Thanks for raising your hand!</strong>
+            <span style="font-size: 16px; color: #5F5753; line-height: 1.6;">A team leader will message you within the week. In the meantime, come say hi at the Welcome desk this Sunday.</span>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'all', picked: {}, sent: false }; }
+  renderVals() {
+    const all = [
+      { k: 'students', tag: 'STUDENTS', name: 'Students of Destiny', text: 'High school and college campus ministry with Wednesday Bible study.', img: 'assets/students-laptops.jpg', href: 'Students.html', cta: 'Explore SOD' },
+      { k: 'adults', tag: 'YOUNG PROS', name: 'Young Professionals', text: 'Faith at work, mentoring and Friday After Hours for ages 22 to 35.', img: 'assets/pros-office.jpg', href: 'Professionals.html', cta: 'Explore Young Pros' },
+      { k: 'everyone', tag: 'EVERYONE', name: 'Life Groups', text: 'Weekly small groups in homes, cafés and online.', img: 'assets/study-cafe.jpg', href: 'LifeGroups.html', cta: 'Find a group' },
+      { k: 'everyone', tag: 'NEXT STEPS', name: 'New Believers', text: 'A four-week journey for anyone who just said yes to Jesus.', img: 'assets/bible-coffee.jpg', href: 'NewBelievers.html', cta: 'Start here' },
+      { k: 'adults', tag: 'WOMEN', name: 'Women of Destiny', text: 'Monthly gatherings, mentoring and real friendship for women of every age.', img: 'assets/women-laugh.jpg', href: 'Contact.html', cta: 'Get connected' },
+      { k: 'adults', tag: 'MEN', name: 'Men of Destiny', text: 'Breakfasts, basketball and accountability for men who want to grow.', img: 'assets/friends-laugh.jpg', href: 'Contact.html', cta: 'Get connected' },
+      { k: 'families', tag: 'FAMILIES', name: 'Couples &amp; Families', text: 'Marriage prep, date nights and parenting support.', img: 'assets/dinner-group.jpg', href: 'Contact.html', cta: 'Get connected' },
+      { k: 'families', tag: 'KIDS', name: 'Zero to Twelve', text: 'Safe, fun, Bible-centered kids church during every Sunday service.', img: 'assets/friends-wall.jpg', href: 'Visit.html', cta: 'Plan a visit' },
+      { k: 'everyone', tag: 'LEADERSHIP', name: 'Destiny Leadership Training', text: 'Tuesdays 7:30 PM or Saturdays 10 AM, online and onsite.', img: 'assets/workshop.jpg', href: 'Events.html', cta: 'See schedule' }
+    ].map((m) => ({ ...m, name: m.name.replace('&amp;', '&') }));
+    const filters = [{ id: 'all', label: 'All' }, { id: 'students', label: 'Students' }, { id: 'adults', label: 'Young adults' }, { id: 'families', label: 'Families' }, { id: 'everyone', label: 'Everyone' }];
+    const chip = (on) => 'min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; ' + (on ? 'background: #15110F; color: #FFFFFF; border: 1.5px solid #15110F;' : 'background: #FFFFFF; color: #15110F; border: 1.5px solid #E2D9D3;');
+    const chips = filters.map((f) => ({ ...f, pressed: this.state.f === f.id ? 'true' : 'false', style: chip(this.state.f === f.id), pick: () => this.setState({ f: f.id }) }));
+    const list = all.filter((m) => this.state.f === 'all' || m.k === this.state.f);
+    const teamNames = ['Worship &amp; band', 'Production &amp; tech', 'Design &amp; social media', 'Welcome team', 'Kids church', 'Prayer team', 'Campus outreach', 'Events'].map((n) => n.replace('&amp;', '&'));
+    const teams = teamNames.map((n) => {
+      const on = !!this.state.picked[n];
+      return { label: (on ? '✓ ' : '') + n, pressed: on ? 'true' : 'false', style: chip(on), toggle: () => this.setState({ picked: { ...this.state.picked, [n]: !on } }) };
+    });
+    const count = Object.values(this.state.picked).filter(Boolean).length;
+    return {
+      chips, list, teams, count,
+      sent: this.state.sent, notSent: !this.state.sent,
+      send: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

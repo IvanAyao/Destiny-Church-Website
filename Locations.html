@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Destiny Church · Locations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Destiny Church: a church for students, young professionals and anyone figuring out life with Jesus. Quezon City + 9 locations.">
+<link rel="icon" href="assets/logo.webp">
+<style>x-dc{display:none}
+@media (max-width: 900px){
+[data-nav-toggle]{display:inline-flex !important}
+[data-nav-util],[data-nav-cta]{display:none !important}
+[data-nav-links]{display:none !important;order:3;flex:1 1 100% !important;flex-direction:column !important;align-items:stretch !important;padding:8px 0 12px}
+[data-nav-links][data-open="true"]{display:flex !important}
+[data-nav-links] > a,[data-nav-links] > div > button{width:100%;justify-content:space-between;font-size:18px !important;min-height:52px !important}
+[data-nav-drop]{position:static !important;transform:none !important;width:auto !important;box-shadow:none !important;margin-top:4px}
+}</style>
+<script src="assets/vendor/react.production.min.js"></script>
+<script src="assets/vendor/react-dom.production.min.js"></script>
+<script src="assets/dc-runtime.js" defer></script>
+</head>
+<body>
+<template data-dc><x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#B93D12}a:hover{color:#8A2D0D}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #15110F; background: #FFFFFF;">
+  <dc-import name="Header" active="locations" hint-size="100%,116px"></dc-import>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 40px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end;">
+    <div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px;">
+      <span style="font-size: 14px; color: #5F5753;"><a href="index.html" style="color: #5F5753;">Home</a> / Locations</span>
+      <h1 style="margin: 0; font-size: clamp(44px, 6vw, 80px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98;">One church, nine homes.</h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #5F5753;">Find the Destiny closest to you, or join us online from anywhere.</p>
+    </div>
+    <div role="group" aria-label="Region" style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <sc-for list="{{ regions }}" as="r" hint-placeholder-count="3"><button type="button" aria-pressed="{{ r.pressed }}" onClick="{{ r.pick }}" style="{{ r.style }}">{{ r.label }}</button></sc-for>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 104px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;">
+    <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 8px;">
+      <sc-for list="{{ list }}" as="l" hint-placeholder-count="9">
+        <button type="button" onClick="{{ l.pick }}" aria-pressed="{{ l.pressed }}" style="{{ l.style }}">
+          <span style="display: flex; flex-direction: column; gap: 2px; text-align: left;"><strong style="font-size: 17px;">{{ l.name }}</strong><span style="font-size: 14px; opacity: 0.75;">{{ l.area }}</span></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+      </sc-for>
+      <div style="margin-top: 8px; background: #15110F; color: #FFFFFF; border-radius: 20px; padding: 20px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+        <span style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: 17px;">Destiny Online</strong><span style="font-size: 14px; color: #C9C2BE;">Sundays 9 AM · YouTube, Facebook, App</span></span>
+        <a href="Watch.html" style="color: #FFB79E; font-weight: 700; font-size: 14px;">Watch →</a>
+      </div>
+    </div>
+    <div style="flex: 2 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #EDE7E3; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column;">
+      <div style="position: relative; height: 300px;">
+        <img src="{{ sel.img }}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <span style="position: absolute; left: 20px; top: 20px; background: #FFFFFF; color: #15110F; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 800;">{{ sel.region }}</span>
+      </div>
+      <div style="padding: 32px; display: flex; flex-direction: column; gap: 22px;">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <strong style="font-size: 34px; font-weight: 800; letter-spacing: -0.03em;">{{ sel.name }}</strong>
+          <span style="font-size: 16px; color: #5F5753;">{{ sel.addr }}</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+          <div style="background: #FAF7F5; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #B93D12;">SUNDAY SERVICES</span><strong style="font-size: 18px;">{{ sel.times }}</strong></div>
+          <div style="background: #FAF7F5; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #B93D12;">CAMPUS PASTOR</span><strong style="font-size: 18px;">{{ sel.pastor }}</strong></div>
+          <div style="background: #FAF7F5; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #B93D12;">KIDS CHURCH</span><strong style="font-size: 18px;">{{ sel.kids }}</strong></div>
+        </div>
+        <div style="height: 220px; border-radius: 20px; background: #F3EFEC; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+          <div style="position: absolute; left: 0; right: 0; top: 46%; height: 10px; background: #FFFFFF;"></div>
+          <div style="position: absolute; top: 0; bottom: 0; left: 38%; width: 10px; background: #FFFFFF;"></div>
+          <div style="position: absolute; top: 0; bottom: 0; left: 72%; width: 6px; background: #FFFFFF;"></div>
+          <span style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="#D2461C" aria-hidden="true"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z"></path><circle cx="12" cy="10" r="2.6" fill="#FFFFFF"></circle></svg>
+            <span style="background: #FFFFFF; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700;">Google Maps embed</span>
+          </span>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="Visit.html" style="background: #D2461C; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 999px; font-weight: 700; font-size: 16px;">Plan a visit here</a>
+          <a href="https://maps.google.com" style="border: 1.5px solid #E2D9D3; color: #15110F; text-decoration: none; padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 16px;">Get directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { region: 'all', sel: 'central' }; }
+  renderVals() {
+    const P = { cross: 'assets/church-cross.jpg', hall: 'assets/event-hall.jpg', aud: 'assets/auditorium.jpg', hero: 'assets/hero-worship.jpg', stage: 'assets/worship-stage.jpg', sun: 'assets/sunset-reflect.jpg', group: 'assets/group-seated.jpg' };
+    const all = [
+      { id: 'central', region: 'METRO MANILA', name: 'Destiny Central', area: 'Quezon City', addr: '6 Kubili Street, Project 2, Brgy. Quirino 2-A, 1102 Quezon City', times: '9:00 AM · 2:00 PM', pastor: 'Ptr. [Name]', kids: 'Both services', img: P.hero },
+      { id: 'north', region: 'METRO MANILA', name: 'Destiny North', area: '[City], Metro Manila', addr: '[Full address]', times: '[10:00 AM]', pastor: 'Ptr. [Name]', kids: '[10:00 AM]', img: P.hall },
+      { id: 'south', region: 'METRO MANILA', name: 'Destiny South', area: '[City], Metro Manila', addr: '[Full address]', times: '[10:00 AM]', pastor: 'Ptr. [Name]', kids: '[10:00 AM]', img: P.aud },
+      { id: 'tabaco', region: 'BICOL', name: 'Destiny Tabaco', area: 'Tabaco, Albay', addr: '[Full address], Tabaco City, Albay', times: '[9:00 AM]', pastor: 'Ptr. [Name]', kids: '[9:00 AM]', img: P.stage },
+      { id: 'legazpi', region: 'BICOL', name: 'Destiny Legazpi', area: 'Legazpi, Albay', addr: '[Full address], Legazpi City, Albay', times: '[9:00 AM]', pastor: 'Ptr. [Name]', kids: '[9:00 AM]', img: P.group },
+      { id: 'calatagan', region: 'LUZON', name: 'Destiny Calatagan', area: 'Calatagan, Batangas', addr: '[Full address], Calatagan, Batangas', times: '[9:00 AM]', pastor: 'Ptr. [Name]', kids: '[9:00 AM]', img: P.sun },
+      { id: 'alaminos', region: 'LUZON', name: 'Destiny Alaminos', area: 'Alaminos, Pangasinan', addr: '[Full address], Alaminos City, Pangasinan', times: '[9:00 AM]', pastor: 'Ptr. [Name]', kids: '[9:00 AM]', img: P.cross },
+      { id: 'calasiao', region: 'LUZON', name: 'Destiny Calasiao', area: 'Calasiao, Pangasinan', addr: '[Full address], Calasiao, Pangasinan', times: '[9:00 AM]', pastor: 'Ptr. [Name]', kids: '[9:00 AM]', img: P.hall },
+      { id: 'zambales', region: 'LUZON', name: 'Destiny Zambales', area: 'Zambales', addr: '[Full address], Zambales', times: '[9:00 AM]', pastor: 'Ptr. [Name]', kids: '[9:00 AM]', img: P.sun }
+    ];
+    const regOpts = [['all', 'All'], ['METRO MANILA', 'Metro Manila'], ['LUZON', 'North &amp; South Luzon'], ['BICOL', 'Bicol']].map((o) => [o[0], o[1].replace('&amp;', '&')]);
+    const chip = (on) => 'min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; ' + (on ? 'background: #15110F; color: #FFFFFF; border: 1.5px solid #15110F;' : 'background: #FFFFFF; color: #15110F; border: 1.5px solid #E2D9D3;');
+    const regions = regOpts.map((o) => ({ label: o[1], pressed: this.state.region === o[0] ? 'true' : 'false', style: chip(this.state.region === o[0]), pick: () => this.setState({ region: o[0] }) }));
+    const list = all.filter((l) => this.state.region === 'all' || l.region === this.state.region).map((l) => {
+      const on = l.id === this.state.sel;
+      return { ...l, pressed: on ? 'true' : 'false', pick: () => this.setState({ sel: l.id }),
+        style: 'width: 100%; min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 18px; font: inherit; cursor: pointer; ' + (on ? 'background: #D2461C; color: #FFFFFF; border: 1.5px solid #D2461C;' : 'background: #FFFFFF; color: #15110F; border: 1.5px solid #EDE7E3;') };
+    });
+    const sel = all.find((l) => l.id === this.state.sel) || all[0];
+    return { regions, list, sel };
+  }
+}
+</script>
+</body>
+</html>

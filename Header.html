@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Destiny Church: a church for students, young professionals and anyone figuring out life with Jesus. Quezon City + 9 locations.">
+<link rel="icon" href="assets/logo.webp">
+<style>x-dc{display:none}
+@media (max-width: 900px){
+[data-nav-toggle]{display:inline-flex !important}
+[data-nav-util],[data-nav-cta]{display:none !important}
+[data-nav-links]{display:none !important;order:3;flex:1 1 100% !important;flex-direction:column !important;align-items:stretch !important;padding:8px 0 12px}
+[data-nav-links][data-open="true"]{display:flex !important}
+[data-nav-links] > a,[data-nav-links] > div > button{width:100%;justify-content:space-between;font-size:18px !important;min-height:52px !important}
+[data-nav-drop]{position:static !important;transform:none !important;width:auto !important;box-shadow:none !important;margin-top:4px}
+}</style>
+<script src="assets/vendor/react.production.min.js"></script>
+<script src="assets/vendor/react-dom.production.min.js"></script>
+<script src="assets/dc-runtime.js" defer></script>
+</head>
+<body>
+<template data-dc><x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #15110F; position: relative; z-index: 20;">
+  <div style="background: #15110F; color: #FFFFFF; font-size: 13px;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <a href="Visit.html" style="color: #FFFFFF; text-decoration: none; padding: 10px 0; font-weight: 600;"><span style="color: #FFB79E;">New here?</span> Plan your first Sunday →</a>
+      <div data-nav-util="" style="display: flex; gap: 20px; align-items: center;">
+        <a href="Contact.html" style="color: #D6D0CC; text-decoration: none; padding: 10px 0;">Prayer</a>
+        <a href="Contact.html" style="color: #D6D0CC; text-decoration: none; padding: 10px 0;">Contact</a>
+        <a href="Watch.html" style="color: #FFFFFF; text-decoration: none; padding: 10px 0; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #F25C3B;"></span>Watch live</a>
+      </div>
+    </div>
+  </div>
+  <header style="background: rgba(255,255,255,0.97); border-bottom: 1px solid #EDE7E3;">
+    <nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap;">
+      <a href="index.html" aria-label="Destiny Church home" style="display: flex; flex: none;">
+        <img src="assets/logo.webp" alt="Destiny Church" style="width: 112px; height: 48px; object-fit: cover;">
+      </a>
+      <button type="button" data-nav-toggle="" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-label="Menu" style="display: none; margin-left: auto; width: 48px; height: 48px; border-radius: 50%; border: none; background: #FFF0EA; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15110F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+      <div data-nav-links="" data-open="{{ menuExpanded }}" style="flex: 1 1 auto; display: flex; justify-content: center; align-items: center; gap: 2px; flex-wrap: wrap; font-size: 15px; font-weight: 600; position: relative;">
+        <a href="About.html" style="{{ s.about }}">About</a>
+        <a href="Watch.html" style="{{ s.watch }}">Watch</a>
+        <div style="position: relative;">
+          <button type="button" onClick="{{ toggle }}" aria-expanded="{{ expanded }}" style="{{ s.connect }}">Connect
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+            <div data-nav-drop="" style="position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); width: 340px; background: #FFFFFF; border: 1px solid #EDE7E3; border-radius: 20px; box-shadow: 0 24px 60px rgba(21,17,15,0.16); padding: 10px; display: flex; flex-direction: column;">
+              <a href="Students.html" style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; text-decoration: none; color: #15110F;"><strong style="font-size: 15px;">Students of Destiny</strong><span style="font-size: 13px; color: #5F5753; font-weight: 500;">High school &amp; campus ministry</span></a>
+              <a href="Professionals.html" style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; text-decoration: none; color: #15110F;"><strong style="font-size: 15px;">Young Professionals</strong><span style="font-size: 13px; color: #5F5753; font-weight: 500;">Faith, career and community</span></a>
+              <a href="LifeGroups.html" style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; text-decoration: none; color: #15110F;"><strong style="font-size: 15px;">Life Groups</strong><span style="font-size: 13px; color: #5F5753; font-weight: 500;">Find a small group near you</span></a>
+              <a href="NewBelievers.html" style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; text-decoration: none; color: #15110F;"><strong style="font-size: 15px;">New Believers</strong><span style="font-size: 13px; color: #5F5753; font-weight: 500;">Just said yes to Jesus? Start here</span></a>
+              <a href="Ministries.html" style="margin-top: 4px; padding: 12px 14px; border-radius: 14px; text-decoration: none; background: #FAF7F5; color: #B93D12; font-size: 14px; font-weight: 700;">See all ministries →</a>
+            </div>
+          </sc-if>
+        </div>
+        <a href="Events.html" style="{{ s.events }}">Events</a>
+        <a href="Locations.html" style="{{ s.locations }}">Locations</a>
+        <a href="Stories.html" style="{{ s.stories }}">Stories</a>
+        <a href="Give.html" style="{{ s.give }}">Give</a>
+      </div>
+      <a href="Visit.html" data-nav-cta="" style="flex: none; display: inline-flex; align-items: center; background: #D2461C; color: #FFFFFF; text-decoration: none; padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 15px;">Plan a visit</a>
+    </nav>
+  </header>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","about","watch","connect","events","locations","stories","give","none"],"default":"home"},"$preview":{"width":1440,"height":140}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: false, menu: false }; }
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const base = 'display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px; border-radius: 999px; text-decoration: none; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; border: none; ';
+    const st = (id) => base + (active === id ? 'background: #FFF0EA; color: #B93D12;' : 'background: transparent; color: #15110F;');
+    const ids = ['about', 'watch', 'connect', 'events', 'locations', 'stories', 'give'];
+    const s = {};
+    ids.forEach((id) => { s[id] = st(id); });
+    return {
+      s,
+      open: this.state.open,
+      expanded: this.state.open ? 'true' : 'false',
+      toggle: () => this.setState({ open: !this.state.open }),
+      menuExpanded: this.state.menu ? 'true' : 'false',
+      toggleMenu: () => this.setState({ menu: !this.state.menu })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Destiny Church · Events</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Destiny Church: a church for students, young professionals and anyone figuring out life with Jesus. Quezon City + 9 locations.">
+<link rel="icon" href="assets/logo.webp">
+<style>x-dc{display:none}
+@media (max-width: 900px){
+[data-nav-toggle]{display:inline-flex !important}
+[data-nav-util],[data-nav-cta]{display:none !important}
+[data-nav-links]{display:none !important;order:3;flex:1 1 100% !important;flex-direction:column !important;align-items:stretch !important;padding:8px 0 12px}
+[data-nav-links][data-open="true"]{display:flex !important}
+[data-nav-links] > a,[data-nav-links] > div > button{width:100%;justify-content:space-between;font-size:18px !important;min-height:52px !important}
+[data-nav-drop]{position:static !important;transform:none !important;width:auto !important;box-shadow:none !important;margin-top:4px}
+}</style>
+<script src="assets/vendor/react.production.min.js"></script>
+<script src="assets/vendor/react-dom.production.min.js"></script>
+<script src="assets/dc-runtime.js" defer></script>
+</head>
+<body>
+<template data-dc><x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#B93D12}a:hover{color:#8A2D0D}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #15110F; background: #FFFFFF;">
+  <dc-import name="Header" active="events" hint-size="100%,116px"></dc-import>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 40px; display: flex; flex-direction: column; gap: 16px;">
+    <span style="font-size: 14px; color: #5F5753;"><a href="index.html" style="color: #5F5753;">Home</a> / Events</span>
+    <h1 style="margin: 0; font-size: clamp(44px, 6vw, 80px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98;">What's happening</h1>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 56px;">
+    <div style="position: relative; border-radius: 32px; overflow: hidden; min-height: 460px; display: flex; align-items: flex-end;">
+      <img src="assets/concert.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,17,15,0.1) 20%, rgba(21,17,15,0.9) 100%);"></div>
+      <div style="position: relative; width: 100%; box-sizing: border-box; padding: 44px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; color: #FFFFFF;">
+        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 620px;">
+          <span style="align-self: flex-start; background: #F25C3B; color: #15110F; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em;">FEATURED · ALL CHURCH</span>
+          <strong style="font-size: clamp(34px, 4.4vw, 58px); font-weight: 800; letter-spacing: -0.04em; line-height: 1;">Christmas Eve Celebration</strong>
+          <span style="font-size: 17px; color: #E7E2DF;">Wednesday, December 24 · 6:00 PM · All 9 locations + livestream</span>
+        </div>
+        <button type="button" onClick="{{ featToggle }}" style="{{ featStyle }}">{{ featLabel }}</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 104px; display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <div role="group" aria-label="Filter events" style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5"><button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+      </div>
+      <span style="font-size: 15px; color: #5F5753; font-weight: 600;">{{ goingLabel }}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; border-top: 1px solid #EDE7E3;">
+      <sc-for list="{{ list }}" as="e" hint-placeholder-count="6">
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid #EDE7E3;">
+          <span style="flex: none; width: 76px; display: flex; flex-direction: column; align-items: center; line-height: 1.05;"><strong style="font-size: 13px; color: #B93D12; letter-spacing: 0.08em;">{{ e.mon }}</strong><strong style="font-size: 38px; font-weight: 800; letter-spacing: -0.03em;">{{ e.day }}</strong><span style="font-size: 13px; color: #5F5753;">{{ e.dow }}</span></span>
+          <img src="{{ e.img }}" alt="" style="flex: none; width: 180px; height: 120px; object-fit: cover; border-radius: 18px;">
+          <span style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+            <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #B93D12;">{{ e.catLabel }}</span>
+            <strong style="font-size: 22px; letter-spacing: -0.02em;">{{ e.title }}</strong>
+            <span style="font-size: 15px; color: #5F5753;">{{ e.meta }}</span>
+          </span>
+          <button type="button" onClick="{{ e.toggle }}" style="{{ e.btnStyle }}">{{ e.btnLabel }}</button>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="background: #FAF7F5; border-radius: 24px; padding: 36px; text-align: center; color: #5F5753;">Nothing in this category right now. Check back soon!</div></sc-if>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'all', going: {} }; }
+  renderVals() {
+    const P = { night: 'assets/youth-night.jpg', aud: 'assets/auditorium.jpg', hall: 'assets/event-hall.jpg', work: 'assets/workshop.jpg', women: 'assets/women-laugh.jpg', dinner: 'assets/dinner-group.jpg', sun: 'assets/sunset-reflect.jpg', stage: 'assets/worship-stage.jpg' };
+    const CAT = { students: 'STUDENTS', pros: 'YOUNG PROS', all: 'ALL CHURCH', training: 'TRAINING', women: 'WOMEN' };
+    const evs = [
+      { id: 'a', cat: 'students', mon: 'DEC', day: '05', dow: 'Fri', title: 'SOD First Friday Worship Night', meta: '6:30 PM · Destiny Center, QC · Free', img: P.night },
+      { id: 'b', cat: 'training', mon: 'DEC', day: '09', dow: 'Tue', title: 'Destiny Leadership Training: Module 4', meta: '7:30 PM · Zoom or Kubili Center', img: P.work },
+      { id: 'c', cat: 'pros', mon: 'DEC', day: '13', dow: 'Sat', title: 'Purpose at Work Summit 2026', meta: '9:00 AM–4:00 PM · [Venue], BGC · ₱[500]', img: P.aud },
+      { id: 'd', cat: 'women', mon: 'DEC', day: '14', dow: 'Sun', title: 'Women of Destiny Christmas Brunch', meta: '11:00 AM · Destiny Center · ₱[350]', img: P.women },
+      { id: 'e', cat: 'all', mon: 'DEC', day: '20', dow: 'Sat', title: 'Christmas Outreach: Gift Giving', meta: '8:00 AM · Brgy. [Name], QC · Volunteers needed', img: P.dinner },
+      { id: 'f', cat: 'all', mon: 'DEC', day: '31', dow: 'Wed', title: 'New Year’s Eve Prayer & Worship', meta: '9:00 PM · All locations', img: P.stage },
+      { id: 'g', cat: 'students', mon: 'JAN', day: '16', dow: 'Fri', title: 'SOD Summer Camp Registration Opens', meta: 'Online · Early-bird ₱[1,500]', img: P.sun }
+    ];
+    const opts = [['all', 'All'], ['students', 'Students'], ['pros', 'Young Pros'], ['training', 'Training'], ['women', 'Women']];
+    const chip = (on) => 'min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; ' + (on ? 'background: #15110F; color: #FFFFFF; border: 1.5px solid #15110F;' : 'background: #FFFFFF; color: #15110F; border: 1.5px solid #E2D9D3;');
+    const chips = opts.map((o) => ({ label: o[1], pressed: this.state.cat === o[0] ? 'true' : 'false', style: chip(this.state.cat === o[0]), pick: () => this.setState({ cat: o[0] }) }));
+    const btn = (on) => 'flex: none; min-height: 48px; padding: 0 24px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; ' + (on ? 'background: #15110F; color: #FFFFFF; border: 1.5px solid #15110F;' : 'background: #D2461C; color: #FFFFFF; border: 1.5px solid #D2461C;');
+    const tog = (id) => () => this.setState({ going: { ...this.state.going, [id]: !this.state.going[id] } });
+    const list = evs.filter((e) => this.state.cat === 'all' || e.cat === this.state.cat || (this.state.cat === 'all')).filter((e) => this.state.cat === 'all' || e.cat === this.state.cat)
+      .map((e) => { const on = !!this.state.going[e.id]; return { ...e, catLabel: CAT[e.cat], btnLabel: on ? '✓ Going' : 'RSVP', btnStyle: btn(on), toggle: tog(e.id) }; });
+    const n = Object.values(this.state.going).filter(Boolean).length;
+    const featOn = !!this.state.going.xmas;
+    return {
+      chips, list, empty: list.length === 0,
+      goingLabel: n ? 'You’re going to ' + n + (n === 1 ? ' event' : ' events') : 'Tap RSVP to save your spot',
+      featToggle: tog('xmas'), featLabel: featOn ? '✓ You’re going' : 'RSVP now',
+      featStyle: 'min-height: 56px; padding: 0 30px; border-radius: 999px; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; border: none; ' + (featOn ? 'background: #FFFFFF; color: #15110F;' : 'background: #F25C3B; color: #15110F;')
+    };
+  }
+}
+</script>
+</body>
+</html>

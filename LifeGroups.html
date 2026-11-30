@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Destiny Church · Life Groups</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Destiny Church: a church for students, young professionals and anyone figuring out life with Jesus. Quezon City + 9 locations.">
+<link rel="icon" href="assets/logo.webp">
+<style>x-dc{display:none}
+@media (max-width: 900px){
+[data-nav-toggle]{display:inline-flex !important}
+[data-nav-util],[data-nav-cta]{display:none !important}
+[data-nav-links]{display:none !important;order:3;flex:1 1 100% !important;flex-direction:column !important;align-items:stretch !important;padding:8px 0 12px}
+[data-nav-links][data-open="true"]{display:flex !important}
+[data-nav-links] > a,[data-nav-links] > div > button{width:100%;justify-content:space-between;font-size:18px !important;min-height:52px !important}
+[data-nav-drop]{position:static !important;transform:none !important;width:auto !important;box-shadow:none !important;margin-top:4px}
+}</style>
+<script src="assets/vendor/react.production.min.js"></script>
+<script src="assets/vendor/react-dom.production.min.js"></script>
+<script src="assets/dc-runtime.js" defer></script>
+</head>
+<body>
+<template data-dc><x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#B93D12}a:hover{color:#8A2D0D}
+input:focus{outline:3px solid #F25C3B;outline-offset:1px}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #15110F; background: #FFFFFF;">
+  <dc-import name="Header" active="connect" hint-size="100%,116px"></dc-import>
+
+  <section style="position: relative; min-height: 420px; display: flex; align-items: flex-end; overflow: hidden; background: #15110F;">
+    <img src="assets/dinner-group.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,17,15,0.3) 0%, rgba(21,17,15,0.9) 100%);"></div>
+    <div style="position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 120px 24px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; color: #FFFFFF;">
+      <span style="font-size: 14px; color: #D6D0CC;"><a href="index.html" style="color: #D6D0CC;">Home</a> / <a href="Ministries.html" style="color: #D6D0CC;">Connect</a> / Life Groups</span>
+      <h1 style="margin: 0; font-size: clamp(44px, 6vw, 78px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98;">Big church. Small groups.</h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 580px; color: #E7E2DF;">Life Groups meet weekly in homes, cafés and online. It's where friendships start and faith gets real.</p>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 104px; display: flex; flex-direction: column; gap: 28px;">
+    <div style="background: #FAF7F5; border-radius: 24px; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-end;">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 13px; font-weight: 700; color: #5F5753;">Who's it for</span>
+        <div role="group" aria-label="Audience" style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <sc-for list="{{ audChips }}" as="c" hint-placeholder-count="5"><button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 13px; font-weight: 700; color: #5F5753;">Format</span>
+        <div role="group" aria-label="Format" style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <sc-for list="{{ fmtChips }}" as="c" hint-placeholder-count="3"><button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 13px; font-weight: 700; color: #5F5753;">When</span>
+        <div role="group" aria-label="Day" style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <sc-for list="{{ dayChips }}" as="c" hint-placeholder-count="3"><button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <strong style="font-size: 20px;">{{ countLabel }}</strong>
+      <button type="button" onClick="{{ reset }}" style="background: transparent; border: none; font: inherit; font-weight: 700; color: #B93D12; cursor: pointer; min-height: 44px;">Clear filters</button>
+    </div>
+
+    <sc-if value="{{ hasJoin }}" hint-placeholder-val="{{ false }}">
+      <div style="background: #15110F; color: #FFFFFF; border-radius: 28px; padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center;">
+        <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #FFB79E;">JOINING</span>
+          <strong style="font-size: 26px; letter-spacing: -0.02em;">{{ join.name }}</strong>
+          <span style="font-size: 15px; color: #C9C2BE;">{{ join.when }} · {{ join.where }}</span>
+        </div>
+        <sc-if value="{{ notJoined }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ submit }}" style="flex: 2 1 460px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <label style="flex: 1 1 180px; display: flex;"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Name</span><input type="text" required placeholder="Your name" style="width: 100%; min-height: 52px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #FFFFFF; padding: 0 18px; font: inherit; font-size: 16px;"></label>
+            <label style="flex: 1 1 180px; display: flex;"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Mobile number</span><input type="tel" required placeholder="Mobile number" style="width: 100%; min-height: 52px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #FFFFFF; padding: 0 18px; font: inherit; font-size: 16px;"></label>
+            <button type="submit" style="min-height: 52px; padding: 0 24px; border-radius: 999px; border: none; background: #F25C3B; color: #15110F; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer;">Send request</button>
+          </form>
+        </sc-if>
+        <sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}">
+          <span style="flex: 2 1 460px; font-size: 17px; font-weight: 600;">✓ Request sent! {{ join.host }} will text you before the next meeting.</span>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px;">
+      <sc-for list="{{ list }}" as="g" hint-placeholder-count="6">
+        <div style="background: #FFFFFF; border: 1px solid #EDE7E3; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column;">
+          <img src="{{ g.img }}" alt="" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+          <div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1;">
+            <span style="display: flex; gap: 6px; flex-wrap: wrap;"><span style="background: #FFF0EA; color: #B93D12; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800;">{{ g.audLabel }}</span><span style="background: #F3EFEC; color: #44403C; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700;">{{ g.fmtLabel }}</span></span>
+            <strong style="font-size: 20px; letter-spacing: -0.01em;">{{ g.name }}</strong>
+            <span style="font-size: 14px; color: #44403C;">{{ g.when }}</span>
+            <span style="font-size: 14px; color: #5F5753;">{{ g.where }} · Host: {{ g.host }}</span>
+            <button type="button" onClick="{{ g.pick }}" style="margin-top: auto; align-self: flex-start; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #15110F; background: #FFFFFF; color: #15110F; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer;">Join this group</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+      <div style="background: #FAF7F5; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center;">
+        <strong style="font-size: 20px;">No groups match those filters yet.</strong>
+        <span style="font-size: 15px; color: #5F5753;">Try clearing a filter, or <a href="Contact.html">tell us what you're looking for</a> and we'll match you.</span>
+      </div>
+    </sc-if>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { aud: 'any', fmt: 'any', day: 'any', join: null, joined: false }; }
+  renderVals() {
+    const P = { cafe: 'assets/study-cafe.jpg', laugh: 'assets/friends-laugh.jpg', lap: 'assets/students-laptops.jpg', women: 'assets/women-laugh.jpg', dinner: 'assets/dinner-group.jpg', wall: 'assets/friends-wall.jpg', sun: 'assets/friends-sunset.jpg', notes: 'assets/notes-bible.jpg' };
+    const AUD = { students: 'Students', pros: 'Young Pros', women: 'Women', men: 'Men', couples: 'Couples' };
+    const groups = [
+      { id: 'g1', name: 'Diliman Campus Crew', aud: 'students', fmt: 'onsite', day: 'weekday', when: 'Tuesdays · 12:00 NN', where: 'UP Diliman', host: '[Host name]', img: P.lap },
+      { id: 'g2', name: 'After Hours BGC', aud: 'pros', fmt: 'onsite', day: 'weekday', when: 'Fridays · 7:30 PM', where: 'BGC, Taguig', host: '[Host name]', img: P.laugh },
+      { id: 'g3', name: 'Night Shift Online', aud: 'pros', fmt: 'online', day: 'weekend', when: 'Saturdays · 9:00 PM', where: 'Zoom', host: '[Host name]', img: P.cafe },
+      { id: 'g4', name: 'Women of Destiny QC', aud: 'women', fmt: 'onsite', day: 'weekend', when: 'Saturdays · 4:00 PM', where: 'Destiny Center, QC', host: '[Host name]', img: P.women },
+      { id: 'g5', name: 'Couples Table', aud: 'couples', fmt: 'onsite', day: 'weekend', when: 'Every other Sunday · 5:00 PM', where: 'Host home, Marikina', host: '[Host names]', img: P.dinner },
+      { id: 'g6', name: 'Men at the Court', aud: 'men', fmt: 'onsite', day: 'weekend', when: 'Saturdays · 7:00 AM', where: 'Kubili court, QC', host: '[Host name]', img: P.sun },
+      { id: 'g7', name: 'SOD Online Study', aud: 'students', fmt: 'online', day: 'weekday', when: 'Wednesdays · 7:00 PM', where: 'Zoom', host: '[Host name]', img: P.notes },
+      { id: 'g8', name: 'Ortigas Lunch Break', aud: 'pros', fmt: 'onsite', day: 'weekday', when: 'Thursdays · 12:15 PM', where: 'Ortigas Center', host: '[Host name]', img: P.wall }
+    ];
+    const chip = (on) => 'min-height: 42px; padding: 0 16px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; ' + (on ? 'background: #15110F; color: #FFFFFF; border: 1.5px solid #15110F;' : 'background: #FFFFFF; color: #15110F; border: 1.5px solid #E2D9D3;');
+    const mk = (key, opts) => opts.map((o) => ({ label: o[1], pressed: this.state[key] === o[0] ? 'true' : 'false', style: chip(this.state[key] === o[0]), pick: () => this.setState({ [key]: o[0] }) }));
+    const list = groups.filter((g) => (this.state.aud === 'any' || g.aud === this.state.aud) && (this.state.fmt === 'any' || g.fmt === this.state.fmt) && (this.state.day === 'any' || g.day === this.state.day))
+      .map((g) => ({ ...g, audLabel: AUD[g.aud], fmtLabel: g.fmt === 'online' ? 'Online' : 'Onsite', pick: () => this.setState({ join: g.id, joined: false }) }));
+    const join = groups.find((g) => g.id === this.state.join) || null;
+    return {
+      audChips: mk('aud', [['any', 'Anyone'], ['students', 'Students'], ['pros', 'Young Pros'], ['women', 'Women'], ['men', 'Men'], ['couples', 'Couples']]),
+      fmtChips: mk('fmt', [['any', 'Any'], ['onsite', 'Onsite'], ['online', 'Online']]),
+      dayChips: mk('day', [['any', 'Any day'], ['weekday', 'Weekdays'], ['weekend', 'Weekends']]),
+      list, empty: list.length === 0,
+      countLabel: list.length + (list.length === 1 ? ' group' : ' groups') + ' found',
+      reset: () => this.setState({ aud: 'any', fmt: 'any', day: 'any' }),
+      hasJoin: !!join, join: join || { name: '', when: '', where: '', host: '' },
+      joined: this.state.joined, notJoined: !this.state.joined,
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ joined: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

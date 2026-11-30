@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site footer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Destiny Church: a church for students, young professionals and anyone figuring out life with Jesus. Quezon City + 9 locations.">
+<link rel="icon" href="assets/logo.webp">
+<style>x-dc{display:none}
+@media (max-width: 900px){
+[data-nav-toggle]{display:inline-flex !important}
+[data-nav-util],[data-nav-cta]{display:none !important}
+[data-nav-links]{display:none !important;order:3;flex:1 1 100% !important;flex-direction:column !important;align-items:stretch !important;padding:8px 0 12px}
+[data-nav-links][data-open="true"]{display:flex !important}
+[data-nav-links] > a,[data-nav-links] > div > button{width:100%;justify-content:space-between;font-size:18px !important;min-height:52px !important}
+[data-nav-drop]{position:static !important;transform:none !important;width:auto !important;box-shadow:none !important;margin-top:4px}
+}</style>
+<script src="assets/vendor/react.production.min.js"></script>
+<script src="assets/vendor/react-dom.production.min.js"></script>
+<script src="assets/dc-runtime.js" defer></script>
+</head>
+<body>
+<template data-dc><x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<footer style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #15110F; color: #FFFFFF;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 32px; display: flex; flex-direction: column; gap: 56px;">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.12);">
+      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px;">
+        <strong style="font-size: 28px; font-weight: 800; letter-spacing: -0.02em;">Stay in the loop</strong>
+        <span style="font-size: 16px; color: #C9C2BE;">One email a week: events, new messages and stories. No spam.</span>
+      </div>
+      <sc-if value="{{ notJoined }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ join }}" style="flex: 1 1 420px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <label style="flex: 1 1 240px; display: flex;"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Email address</span>
+            <input type="email" required placeholder="you@email.com" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #FFFFFF; font: inherit; font-size: 16px;">
+          </label>
+          <button type="submit" style="min-height: 52px; padding: 0 26px; border-radius: 999px; border: none; background: #F25C3B; color: #15110F; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer;">Subscribe</button>
+        </form>
+      </sc-if>
+      <sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1 1 420px; background: rgba(242,92,59,0.15); border: 1px solid rgba(242,92,59,0.4); border-radius: 20px; padding: 16px 20px; font-weight: 600;">You're subscribed. See you in your inbox this week!</div>
+      </sc-if>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between;">
+      <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px; max-width: 340px;">
+        <span style="align-self: flex-start; background: #FFFFFF; border-radius: 14px; padding: 4px 8px; display: flex;"><img src="assets/logo.webp" alt="Destiny Church" style="width: 112px; height: 48px; object-fit: cover;"></span>
+        <span style="font-size: 15px; color: #C9C2BE; line-height: 1.6;">6 Kubili Street, Project 2, Brgy. Quirino 2-A, 1102 Quezon City, Philippines</span>
+        <span style="font-size: 15px; color: #C9C2BE;">(02) 8367 3496</span>
+        <a href="mailto:info@destinychurch.org.ph" style="font-size: 15px; color: #FFB79E;">info@destinychurch.org.ph</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px;">
+        <strong style="font-size: 13px; letter-spacing: 0.12em; color: #8F8783;">CHURCH</strong>
+        <a href="About.html" style="color: #E7E2DF; text-decoration: none;">About us</a>
+        <a href="About.html" style="color: #E7E2DF; text-decoration: none;">What we believe</a>
+        <a href="About.html" style="color: #E7E2DF; text-decoration: none;">Pastors &amp; staff</a>
+        <a href="Locations.html" style="color: #E7E2DF; text-decoration: none;">Locations</a>
+        <a href="Contact.html" style="color: #E7E2DF; text-decoration: none;">Contact</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px;">
+        <strong style="font-size: 13px; letter-spacing: 0.12em; color: #8F8783;">CONNECT</strong>
+        <a href="Students.html" style="color: #E7E2DF; text-decoration: none;">Students of Destiny</a>
+        <a href="Professionals.html" style="color: #E7E2DF; text-decoration: none;">Young Professionals</a>
+        <a href="LifeGroups.html" style="color: #E7E2DF; text-decoration: none;">Life Groups</a>
+        <a href="NewBelievers.html" style="color: #E7E2DF; text-decoration: none;">New Believers</a>
+        <a href="Ministries.html" style="color: #E7E2DF; text-decoration: none;">All ministries</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px;">
+        <strong style="font-size: 13px; letter-spacing: 0.12em; color: #8F8783;">RESOURCES</strong>
+        <a href="Watch.html" style="color: #E7E2DF; text-decoration: none;">Messages</a>
+        <a href="Events.html" style="color: #E7E2DF; text-decoration: none;">Events</a>
+        <a href="Stories.html" style="color: #E7E2DF; text-decoration: none;">Stories &amp; recaps</a>
+        <a href="Give.html" style="color: #E7E2DF; text-decoration: none;">Give</a>
+        <a href="Contact.html" style="color: #E7E2DF; text-decoration: none;">Prayer request</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px;">
+        <strong style="font-size: 13px; letter-spacing: 0.12em; color: #8F8783;">GET THE APP</strong>
+        <a href="https://apps.apple.com/ca/app/destiny-church-ph/id1145527534" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.25); color: #FFFFFF; text-decoration: none; padding: 11px 18px; border-radius: 14px; font-weight: 600;">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.subsplashconsulting.s_HK9765" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.25); color: #FFFFFF; text-decoration: none; padding: 11px 18px; border-radius: 14px; font-weight: 600;">Google Play</a>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; font-size: 14px; color: #A39B97;">
+      <span>© 2026 Destiny Church Inc. · <a href="#" style="color: #A39B97;">Privacy</a> · <a href="#" style="color: #A39B97;">Terms</a></span>
+      <span style="display: flex; gap: 20px; flex-wrap: wrap;"><a href="https://www.facebook.com/DestinyChurchPh" style="color: #E7E2DF;">Facebook</a><a href="https://www.youtube.com/user/DestinyManila" style="color: #E7E2DF;">YouTube</a><a href="#" style="color: #E7E2DF;">Instagram</a><a href="#" style="color: #E7E2DF;">TikTok</a><a href="https://podcasts.apple.com/ph/podcast/sermons-destiny-church-ph/id1272045867" style="color: #E7E2DF;">Podcast</a></span>
+    </div>
+  </div>
+</footer>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":560}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { joined: false }; }
+  renderVals() {
+    return {
+      joined: this.state.joined,
+      notJoined: !this.state.joined,
+      join: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ joined: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

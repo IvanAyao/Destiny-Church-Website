@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Destiny Church · Give</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Destiny Church: a church for students, young professionals and anyone figuring out life with Jesus. Quezon City + 9 locations.">
+<link rel="icon" href="assets/logo.webp">
+<style>x-dc{display:none}
+@media (max-width: 900px){
+[data-nav-toggle]{display:inline-flex !important}
+[data-nav-util],[data-nav-cta]{display:none !important}
+[data-nav-links]{display:none !important;order:3;flex:1 1 100% !important;flex-direction:column !important;align-items:stretch !important;padding:8px 0 12px}
+[data-nav-links][data-open="true"]{display:flex !important}
+[data-nav-links] > a,[data-nav-links] > div > button{width:100%;justify-content:space-between;font-size:18px !important;min-height:52px !important}
+[data-nav-drop]{position:static !important;transform:none !important;width:auto !important;box-shadow:none !important;margin-top:4px}
+}</style>
+<script src="assets/vendor/react.production.min.js"></script>
+<script src="assets/vendor/react-dom.production.min.js"></script>
+<script src="assets/dc-runtime.js" defer></script>
+</head>
+<body>
+<template data-dc><x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#B93D12}a:hover{color:#8A2D0D}
+input:focus{outline:3px solid #F25C3B;outline-offset:1px}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #15110F; background: #FFFFFF;">
+  <dc-import name="Header" active="give" hint-size="100%,116px"></dc-import>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start;">
+    <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px;">
+      <span style="font-size: 14px; color: #5F5753;"><a href="index.html" style="color: #5F5753;">Home</a> / Give</span>
+      <h1 style="margin: 0; font-size: clamp(44px, 6vw, 80px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98;">Make your tents <span style="color: #D2461C;">large.</span></h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #5F5753;">“Enlarge the place of your tent, stretch your tent curtains wide, do not hold back.” Isaiah 54:2. Every gift helps reach another campus, city and nation.</p>
+      <div style="position: relative; border-radius: 28px; overflow: hidden;">
+        <img src="assets/summit.jpg" alt="A person on a summit above the clouds at sunrise" style="width: 100%; height: 360px; object-fit: cover; display: block;">
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
+        <div style="background: #FAF7F5; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: 26px; font-weight: 800;">[40%]</strong><span style="font-size: 13px; color: #5F5753;">Students &amp; campus</span></div>
+        <div style="background: #FAF7F5; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: 26px; font-weight: 800;">[25%]</strong><span style="font-size: 13px; color: #5F5753;">Missions &amp; outreach</span></div>
+        <div style="background: #FAF7F5; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: 26px; font-weight: 800;">[35%]</strong><span style="font-size: 13px; color: #5F5753;">Ministry &amp; operations</span></div>
+      </div>
+    </div>
+
+    <div style="flex: 1 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #EDE7E3; border-radius: 32px; padding: 36px; box-shadow: 0 30px 80px rgba(21,17,15,0.08); display: flex; flex-direction: column; gap: 22px;">
+      <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ give }}" style="display: flex; flex-direction: column; gap: 22px;">
+          <div role="group" aria-label="Frequency" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #F3EFEC; border-radius: 999px; padding: 4px;">
+            <sc-for list="{{ freqs }}" as="f" hint-placeholder-count="2"><button type="button" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-size: 14px; font-weight: 700;">Amount (PHP)</span>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+              <sc-for list="{{ amounts }}" as="a" hint-placeholder-count="6"><button type="button" aria-pressed="{{ a.pressed }}" onClick="{{ a.pick }}" style="{{ a.style }}">{{ a.label }}</button></sc-for>
+            </div>
+            <sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}">
+              <label style="display: flex; align-items: center; gap: 8px; border: 1.5px solid #15110F; border-radius: 16px; padding: 0 16px; min-height: 56px;"><span style="font-size: 20px; font-weight: 800;">₱</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Custom amount</span><input type="number" min="1" value="{{ custom }}" onChange="{{ onCustom }}" placeholder="Enter amount" style="flex: 1; border: none; outline: none; font: inherit; font-size: 20px; font-weight: 700; min-width: 0;"></label>
+            </sc-if>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-size: 14px; font-weight: 700;">Give to</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <sc-for list="{{ funds }}" as="f" hint-placeholder-count="4"><button type="button" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-size: 14px; font-weight: 700;">Pay with</span>
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">
+              <sc-for list="{{ methods }}" as="m" hint-placeholder-count="4"><button type="button" aria-pressed="{{ m.pressed }}" onClick="{{ m.pick }}" style="{{ m.style }}">{{ m.label }}</button></sc-for>
+            </div>
+          </div>
+          <div style="background: #FAF7F5; border-radius: 18px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+            <span style="font-size: 15px; color: #5F5753;">{{ summaryLine }}</span>
+            <strong style="font-size: 24px; font-weight: 800;">{{ total }}</strong>
+          </div>
+          <button type="submit" style="min-height: 58px; border-radius: 999px; border: none; background: #D2461C; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer;">Give {{ total }}{{ freqSuffix }}</button>
+          <span style="font-size: 13px; color: #5F5753; text-align: center;">Secure payment · You'll get an e-receipt by email</span>
+        </form>
+      </sc-if>
+      <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; padding: 24px 0;">
+          <span style="width: 72px; height: 72px; border-radius: 50%; background: #FFF0EA; display: flex; align-items: center; justify-content: center;"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#D2461C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+          <strong style="font-size: 32px; font-weight: 800; letter-spacing: -0.03em;">Thank you for your generosity!</strong>
+          <span style="font-size: 16px; color: #5F5753; line-height: 1.6;">{{ total }}{{ freqSuffix }} to {{ fund }} via {{ method }}.<br>Reference no. DC-2026-1130-0427</span>
+          <button type="button" onClick="{{ again }}" style="min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #E2D9D3; background: #FFFFFF; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;">Give again</button>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <section style="background: #FAF7F5;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 28px;">
+      <h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; letter-spacing: -0.03em;">Other ways to give</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+        <div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px;"><strong style="font-size: 19px;">Bank transfer</strong><span style="font-size: 15px; line-height: 1.7; color: #5F5753;">[Bank name]<br>Destiny Church Inc.<br>Acct no. [XXXX-XXXX-XX]</span></div>
+        <div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px;"><strong style="font-size: 19px;">GCash / Maya QR</strong><span style="font-size: 15px; line-height: 1.7; color: #5F5753;">Scan the QR code at the Welcome desk or in the Destiny app.</span></div>
+        <div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px;"><strong style="font-size: 19px;">Questions?</strong><span style="font-size: 15px; line-height: 1.7; color: #5F5753;">Email <a href="mailto:give@destinychurch.org.ph">give@destinychurch.org.ph</a> for receipts and giving statements.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { freq: 'once', amt: 1000, custom: '', fund: 'Tithes & Offering', method: 'GCash', done: false }; }
+  renderVals() {
+    const sel = (on) => (on ? 'background: #15110F; color: #FFFFFF; border: 1.5px solid #15110F;' : 'background: #FFFFFF; color: #15110F; border: 1.5px solid #E2D9D3;');
+    const fmt = (n) => '₱' + Number(n || 0).toLocaleString('en-US');
+    const freqs = [['once', 'One-time'], ['monthly', 'Monthly']].map((o) => {
+      const on = this.state.freq === o[0];
+      return { label: o[1], pressed: on ? 'true' : 'false', pick: () => this.setState({ freq: o[0] }),
+        style: 'min-height: 46px; border-radius: 999px; border: none; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; ' + (on ? 'background: #FFFFFF; color: #15110F; box-shadow: 0 2px 8px rgba(21,17,15,0.1);' : 'background: transparent; color: #5F5753;') };
+    });
+    const amounts = [500, 1000, 2500, 5000, 10000, 'other'].map((v) => {
+      const on = this.state.amt === v;
+      return { label: v === 'other' ? 'Other' : fmt(v), pressed: on ? 'true' : 'false', pick: () => this.setState({ amt: v }),
+        style: 'min-height: 56px; border-radius: 16px; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; ' + sel(on) };
+    });
+    const pill = (on) => 'min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; ' + sel(on);
+    const funds = ['Tithes & Offering', 'Missions', 'SOD Camp Scholarships', 'Building Fund'].map((f) => ({ label: f, pressed: this.state.fund === f ? 'true' : 'false', style: pill(this.state.fund === f), pick: () => this.setState({ fund: f }) }));
+    const methods = ['GCash', 'Maya', 'Card', 'Bank'].map((m) => ({ label: m, pressed: this.state.method === m ? 'true' : 'false', pick: () => this.setState({ method: m }),
+      style: 'min-height: 50px; border-radius: 14px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; ' + sel(this.state.method === m) }));
+    const value = this.state.amt === 'other' ? Number(this.state.custom) : this.state.amt;
+    const suffix = this.state.freq === 'monthly' ? ' / month' : '';
+    return {
+      freqs, amounts, funds, methods,
+      isOther: this.state.amt === 'other', custom: this.state.custom,
+      onCustom: (e) => this.setState({ custom: e.target.value }),
+      total: fmt(value), freqSuffix: suffix,
+      summaryLine: this.state.fund + ' · ' + this.state.method,
+      fund: this.state.fund, method: this.state.method,
+      done: this.state.done, notDone: !this.state.done,
+      give: (e) => { if (e && e.preventDefault) e.preventDefault(); if (value > 0) this.setState({ done: true }); },
+      again: () => this.setState({ done: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

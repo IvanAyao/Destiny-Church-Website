@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Destiny Church · Stories</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Destiny Church: a church for students, young professionals and anyone figuring out life with Jesus. Quezon City + 9 locations.">
+<link rel="icon" href="assets/logo.webp">
+<style>x-dc{display:none}
+@media (max-width: 900px){
+[data-nav-toggle]{display:inline-flex !important}
+[data-nav-util],[data-nav-cta]{display:none !important}
+[data-nav-links]{display:none !important;order:3;flex:1 1 100% !important;flex-direction:column !important;align-items:stretch !important;padding:8px 0 12px}
+[data-nav-links][data-open="true"]{display:flex !important}
+[data-nav-links] > a,[data-nav-links] > div > button{width:100%;justify-content:space-between;font-size:18px !important;min-height:52px !important}
+[data-nav-drop]{position:static !important;transform:none !important;width:auto !important;box-shadow:none !important;margin-top:4px}
+}</style>
+<script src="assets/vendor/react.production.min.js"></script>
+<script src="assets/vendor/react-dom.production.min.js"></script>
+<script src="assets/dc-runtime.js" defer></script>
+</head>
+<body>
+<template data-dc><x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#B93D12}a:hover{color:#8A2D0D}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #15110F; background: #FFFFFF;">
+  <dc-import name="Header" active="stories" hint-size="100%,116px"></dc-import>
+
+  <sc-if value="{{ reading }}" hint-placeholder-val="{{ false }}">
+    <article style="max-width: 820px; margin: 0 auto; padding: 56px 24px 104px; display: flex; flex-direction: column; gap: 24px;">
+      <button type="button" onClick="{{ close }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #E2D9D3; background: #FFFFFF; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer;">← All stories</button>
+      <span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: #B93D12;">{{ post.cat }} · {{ post.date }} · {{ post.mins }} min read</span>
+      <h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.04;">{{ post.title }}</h1>
+      <img src="{{ post.img }}" alt="" style="width: 100%; height: 440px; object-fit: cover; border-radius: 28px;">
+      <p style="margin: 0; font-size: 20px; line-height: 1.7; color: #2B2522; font-weight: 500;">{{ post.excerpt }}</p>
+      <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #44403C;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla. Replace this with the full recap, testimony or announcement.</p>
+      <blockquote style="margin: 8px 0; padding: 8px 0 8px 24px; border-left: 4px solid #F25C3B; font-size: 24px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em;">“God doesn't waste a single season. He was building something in me the whole time.”</blockquote>
+      <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #44403C;">Aenean lacinia bibendum nulla sed consectetur. Vestibulum id ligula porta felis euismod semper. Nullam quis risus eget urna mollis ornare vel eu leo. Maecenas faucibus mollis interdum.</p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid #EDE7E3;">
+        <a href="Visit.html" style="background: #D2461C; color: #FFFFFF; text-decoration: none; padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 15px;">Plan your visit</a>
+        <button type="button" onClick="{{ close }}" style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #E2D9D3; background: #FFFFFF; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;">Read more stories</button>
+      </div>
+    </article>
+  </sc-if>
+
+  <sc-if value="{{ browsing }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <section style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 40px; display: flex; flex-direction: column; gap: 16px;">
+        <span style="font-size: 14px; color: #5F5753;"><a href="index.html" style="color: #5F5753;">Home</a> / Stories</span>
+        <h1 style="margin: 0; font-size: clamp(44px, 6vw, 80px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98;">Stories &amp; recaps</h1>
+      </section>
+
+      <section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 56px;">
+        <button type="button" onClick="{{ openFeatured }}" style="width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; border: none; padding: 0; background: #FAF7F5; border-radius: 32px; overflow: hidden; display: flex; flex-wrap: wrap;">
+          <img src="assets/friends-sunset.jpg" alt="" style="flex: 1 1 480px; min-width: 0; height: 420px; object-fit: cover;">
+          <span style="flex: 1 1 380px; padding: 44px; display: flex; flex-direction: column; gap: 14px; justify-content: center;">
+            <span style="align-self: flex-start; background: #15110F; color: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em;">FEATURED · TESTIMONY</span>
+            <strong style="font-size: clamp(28px, 3vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">From burnout to belonging: Bea's first year in Manila</strong>
+            <span style="font-size: 16px; line-height: 1.6; color: #5F5753;">She moved for a dream job and found herself completely alone. Then a coworker invited her to After Hours.</span>
+            <span style="font-size: 15px; font-weight: 700; color: #B93D12;">Read story →</span>
+          </span>
+        </button>
+      </section>
+
+      <section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 104px; display: flex; flex-direction: column; gap: 28px;">
+        <div role="group" aria-label="Filter stories" style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5"><button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px 24px;">
+          <sc-for list="{{ list }}" as="p" hint-placeholder-count="6">
+            <button type="button" onClick="{{ p.open }}" style="text-align: left; font: inherit; color: inherit; cursor: pointer; border: none; padding: 0; background: transparent; display: flex; flex-direction: column; gap: 12px;">
+              <img src="{{ p.img }}" alt="" style="width: 100%; height: 230px; object-fit: cover; border-radius: 22px; display: block;">
+              <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #B93D12;">{{ p.cat }} · {{ p.date }}</span>
+              <strong style="font-size: 21px; letter-spacing: -0.02em; line-height: 1.25;">{{ p.title }}</strong>
+              <span style="font-size: 15px; line-height: 1.6; color: #5F5753;">{{ p.excerpt }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{ more }}" style="align-self: center; min-height: 52px; padding: 0 30px; border-radius: 999px; border: 1.5px solid #15110F; background: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer;">Load more stories</button>
+        </sc-if>
+      </section>
+    </div>
+  </sc-if>
+
+  <dc-import name="Footer" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'All', shown: 6, open: null }; }
+  renderVals() {
+    const P = { night: 'assets/youth-night.jpg', aud: 'assets/auditorium.jpg', hall: 'assets/event-hall.jpg', women: 'assets/women-laugh.jpg', dinner: 'assets/dinner-group.jpg', wall: 'assets/friends-wall.jpg', hoodie: 'assets/hoodie.jpg', lap: 'assets/students-laptops.jpg', bible: 'assets/bible-hands.jpg', sun: 'assets/friends-sunset.jpg', high: 'assets/pros-highfive.jpg' };
+    const posts = [
+      { id: 'feat', cat: 'TESTIMONY', date: 'Nov 28, 2026', mins: 5, title: 'From burnout to belonging: Bea’s first year in Manila', excerpt: 'She moved for a dream job and found herself completely alone. Then a coworker invited her to After Hours.', img: P.sun, hidden: true },
+      { id: 'p1', cat: 'RECAP', date: 'Nov 22, 2026', mins: 3, title: 'SOD Worship Night: 400 students, one sound', excerpt: 'Our biggest First Friday yet, with 37 students raising their hands for Jesus.', img: P.night },
+      { id: 'p2', cat: 'TESTIMONY', date: 'Nov 15, 2026', mins: 4, title: 'How a night-shift nurse found church at 9 PM', excerpt: 'Online After Hours gave Jen a community that fit her schedule.', img: P.hoodie },
+      { id: 'p3', cat: 'ANNOUNCEMENT', date: 'Nov 10, 2026', mins: 2, title: 'Purpose at Work Summit: speakers announced', excerpt: 'Meet the founders, doctors and creatives joining us in BGC on December 13.', img: P.aud },
+      { id: 'p4', cat: 'RECAP', date: 'Nov 3, 2026', mins: 3, title: 'Women of Destiny: The Brave Conference', excerpt: 'A day of worship, workshops and honest conversation.', img: P.women },
+      { id: 'p5', cat: 'DEVOTIONAL', date: 'Oct 28, 2026', mins: 6, title: 'Five verses for exam week', excerpt: 'Short Scripture readings to carry you through hell week with peace.', img: P.bible },
+      { id: 'p6', cat: 'RECAP', date: 'Oct 20, 2026', mins: 3, title: 'Calatagan outreach: 200 families fed', excerpt: 'Volunteers from four locations served together over one weekend.', img: P.dinner },
+      { id: 'p7', cat: 'TESTIMONY', date: 'Oct 12, 2026', mins: 4, title: 'Starting SOD at my school, from zero', excerpt: 'Miguel had no group at his university, so he started one with two friends.', img: P.lap },
+      { id: 'p8', cat: 'DEVOTIONAL', date: 'Oct 5, 2026', mins: 5, title: 'Ambition, rest and the Sabbath', excerpt: 'Why stopping is a spiritual discipline for high achievers.', img: P.high },
+      { id: 'p9', cat: 'ANNOUNCEMENT', date: 'Sep 30, 2026', mins: 2, title: 'Destiny Leadership Training: new batch opens', excerpt: 'Enrollment for the January cohort is now open, online and onsite.', img: P.hall }
+    ];
+    const cats = ['All', 'RECAP', 'TESTIMONY', 'DEVOTIONAL', 'ANNOUNCEMENT'];
+    const chip = (on) => 'min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; ' + (on ? 'background: #15110F; color: #FFFFFF; border: 1.5px solid #15110F;' : 'background: #FFFFFF; color: #15110F; border: 1.5px solid #E2D9D3;');
+    const chips = cats.map((c) => ({ label: c === 'All' ? 'All' : c.charAt(0) + c.slice(1).toLowerCase() + 's', pressed: this.state.cat === c ? 'true' : 'false', style: chip(this.state.cat === c), pick: () => this.setState({ cat: c, shown: 6 }) }));
+    const filtered = posts.filter((p) => !p.hidden && (this.state.cat === 'All' || p.cat === this.state.cat));
+    const list = filtered.slice(0, this.state.shown).map((p) => ({ ...p, open: () => this.setState({ open: p.id }) }));
+    const post = posts.find((p) => p.id === this.state.open) || posts[0];
+    return {
+      chips, list, post,
+      hasMore: filtered.length > this.state.shown,
+      more: () => this.setState({ shown: this.state.shown + 3 }),
+      reading: !!this.state.open, browsing: !this.state.open,
+      openFeatured: () => this.setState({ open: 'feat' }),
+      close: () => this.setState({ open: null })
+    };
+  }
+}
+</script>
+</body>
+</html>
