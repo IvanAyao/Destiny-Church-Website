@@ -2,7 +2,7 @@
 
 A clickable, fully responsive prototype of the new Destiny Church website, designed for students, campus ministry and young professionals.
 
-**Tester link:** https://ivanayao.github.io/destiny-church-website/
+**Tester link:** https://ivanayao.github.io/Destiny-Church-Website/
 
 ## Pages
 
