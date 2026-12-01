@@ -45,7 +45,7 @@ a{color:#B93D12}a:hover{color:#8A2D0D}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>Watch online</a>
       </div>
       <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.18); border-radius: 24px; overflow: hidden;">
-        <div style="background: rgba(21,17,15,0.6); padding: 22px 24px; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #FFB79E;">SUNDAY SERVICE</span><strong style="font-size: 20px;">9:00 AM &amp; 2:00 PM</strong><span style="font-size: 14px; color: #D6D0CC;">Destiny Center, 6 Kubili St., QC</span></div>
+        <div style="background: rgba(21,17,15,0.6); padding: 22px 24px; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #FFB79E;">SUNDAY SERVICE</span><strong style="font-size: 20px;">10:00 AM &amp; 1:00 PM</strong><span style="font-size: 14px; color: #D6D0CC;">Destiny Center, 6 Kubili St., QC</span></div>
         <div style="background: rgba(21,17,15,0.6); padding: 22px 24px; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #FFB79E;">STUDENTS · WEDNESDAY</span><strong style="font-size: 20px;">SOD Bible Study, 7 PM</strong><span style="font-size: 14px; color: #D6D0CC;">Onsite and on Zoom</span></div>
         <div style="background: rgba(21,17,15,0.6); padding: 22px 24px; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #FFB79E;">YOUNG PROS · FRIDAY</span><strong style="font-size: 20px;">After Hours, 7:30 PM</strong><span style="font-size: 14px; color: #D6D0CC;">BGC &amp; Ortigas life groups</span></div>
       </div>
@@ -104,20 +104,20 @@ a{color:#B93D12}a:hover{color:#8A2D0D}
 
   <section style="background: #15110F; color: #FFFFFF;">
     <div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
-      <a href="Watch.html" aria-label="Watch the latest message" style="flex: 3 1 520px; min-width: 0; position: relative; display: block; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 9;">
-        <img src="assets/worship-stage.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+      <a href="{{ latest.href }}" aria-label="Watch the latest message" style="flex: 3 1 520px; min-width: 0; position: relative; display: block; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 9;">
+        <img src="{{ latest.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
         <div style="position: absolute; inset: 0; background: rgba(21,17,15,0.35); display: flex; align-items: center; justify-content: center;">
           <span style="width: 92px; height: 92px; border-radius: 50%; background: #F25C3B; display: flex; align-items: center; justify-content: center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="#15110F" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
         </div>
-        <span style="position: absolute; left: 20px; bottom: 20px; background: rgba(21,17,15,0.7); color: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600;">42:18</span>
+        <span style="position: absolute; left: 20px; bottom: 20px; background: rgba(21,17,15,0.7); color: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600;">{{ latest.badge }}</span>
       </a>
       <div style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
-        <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #FFB79E;">LATEST MESSAGE</span>
-        <h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08;">Unshakeable, Part 3: Faith Under Pressure</h2>
-        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9C2BE;">What do you hold onto when deadlines, exams and family pressure all hit at once? Hebrews 12:28.</p>
-        <span style="font-size: 15px; color: #C9C2BE;">Ptr. [Name] · November 23, 2026</span>
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #FFB79E;">{{ latest.kicker }}</span>
+        <h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08;">{{ latest.title }}</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9C2BE;">{{ latest.text }}</p>
+        <span style="font-size: 15px; color: #C9C2BE;">{{ latest.meta }}</span>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a href="Watch.html" style="background: #F25C3B; color: #15110F; text-decoration: none; padding: 15px 24px; border-radius: 999px; font-weight: 700; font-size: 16px;">Watch now</a>
+          <a href="{{ latest.href }}" style="background: #F25C3B; color: #15110F; text-decoration: none; padding: 15px 24px; border-radius: 999px; font-weight: 700; font-size: 16px;">Watch now</a>
           <a href="Watch.html" style="border: 1.5px solid rgba(255,255,255,0.3); color: #FFFFFF; text-decoration: none; padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 16px;">All messages</a>
         </div>
       </div>
@@ -173,7 +173,14 @@ a{color:#B93D12}a:hover{color:#8A2D0D}
 </x-dc></template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5000}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { going: {} }; }
+  constructor(props) { super(props); this.state = { going: {}, video: null }; }
+  componentDidMount() {
+    fetch('data/videos.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
+      const vids = (d && d.videos) || [];
+      const v = vids.find((x) => x.type === 'Sunday Services') || vids[0];
+      if (v) this.setState({ video: v });
+    }).catch(() => {});
+  }
   renderVals() {
     const data = [
       { id: 'e1', img: 'assets/youth-night.jpg', mon: 'DEC', day: '05', tag: 'STUDENTS', title: 'SOD Worship Night', meta: 'Fri · 6:30 PM · Destiny Center' },
@@ -185,7 +192,14 @@ class Component extends DCLogic {
       return { ...e, btnLabel: on ? '✓ You’re going' : 'RSVP', btnStyle: 'margin-top: auto; align-self: flex-start; min-height: 44px; padding: 10px 20px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; ' + (on ? 'background: #15110F; color: #FFFFFF; border: 1.5px solid #15110F;' : 'background: #FFFFFF; color: #15110F; border: 1.5px solid #E2D9D3;'),
         toggle: () => this.setState({ going: { ...this.state.going, [e.id]: !on } }) };
     });
-    return { events };
+    const v = this.state.video;
+    const latest = v ? {
+      href: 'Watch.html?v=' + v.id, img: v.thumb, badge: 'From YouTube',
+      kicker: ('Latest · ' + (v.label || v.type)).toUpperCase(), title: v.topic,
+      text: 'Missed Sunday? Catch the full service, worship and message from Destiny Church PH.',
+      meta: [v.speaker, new Date(v.published).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })].filter(Boolean).join(' · ')
+    } : { href: 'Watch.html', img: 'assets/worship-stage.jpg', badge: 'Sundays · 10 AM & 1 PM', kicker: 'LATEST MESSAGE', title: 'Watch our latest Sunday service', text: 'Every service, prayer meeting and teaching from Destiny Church PH.', meta: 'Streaming on YouTube' };
+    return { events, latest };
   }
 }
 </script>

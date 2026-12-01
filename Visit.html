@@ -103,10 +103,10 @@ input:focus{outline:3px solid #F25C3B;outline-offset:1px}
         <h2 style="margin: 0; font-size: clamp(34px, 4vw, 52px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.04;">Your first Sunday, minute by minute</h2>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-        <div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 14px; font-weight: 800; color: #B93D12;">8:40 AM</span><strong style="font-size: 20px;">Arrive &amp; park</strong><span style="font-size: 15px; line-height: 1.6; color: #5F5753;">Free parking on Kubili St. Our welcome team will point you to the guest desk.</span></div>
-        <div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 14px; font-weight: 800; color: #B93D12;">8:45 AM</span><strong style="font-size: 20px;">Coffee &amp; kids check-in</strong><span style="font-size: 15px; line-height: 1.6; color: #5F5753;">Grab a free coffee. Kids 0–12 go to Zero to Twelve with screened teachers.</span></div>
-        <div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 14px; font-weight: 800; color: #B93D12;">9:00 AM</span><strong style="font-size: 20px;">Worship</strong><span style="font-size: 15px; line-height: 1.6; color: #5F5753;">About 25 minutes of live, modern worship music. Sing along or just take it in.</span></div>
-        <div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 14px; font-weight: 800; color: #B93D12;">9:30 AM</span><strong style="font-size: 20px;">Message &amp; hang out</strong><span style="font-size: 15px; line-height: 1.6; color: #5F5753;">A practical 35-minute Bible message, then hang around and meet people.</span></div>
+        <div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 14px; font-weight: 800; color: #B93D12;">9:40 AM</span><strong style="font-size: 20px;">Arrive &amp; park</strong><span style="font-size: 15px; line-height: 1.6; color: #5F5753;">Free parking on Kubili St. Our welcome team will point you to the guest desk.</span></div>
+        <div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 14px; font-weight: 800; color: #B93D12;">9:45 AM</span><strong style="font-size: 20px;">Coffee &amp; kids check-in</strong><span style="font-size: 15px; line-height: 1.6; color: #5F5753;">Grab a free coffee. Kids 0–12 go to Zero to Twelve with screened teachers.</span></div>
+        <div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 14px; font-weight: 800; color: #B93D12;">10:00 AM</span><strong style="font-size: 20px;">Worship</strong><span style="font-size: 15px; line-height: 1.6; color: #5F5753;">About 25 minutes of live, modern worship music. Sing along or just take it in.</span></div>
+        <div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 14px; font-weight: 800; color: #B93D12;">10:30 AM</span><strong style="font-size: 20px;">Message &amp; hang out</strong><span style="font-size: 15px; line-height: 1.6; color: #5F5753;">A practical 35-minute Bible message, then hang around and meet people.</span></div>
       </div>
     </div>
   </section>
@@ -128,7 +128,7 @@ input:focus{outline:3px solid #F25C3B;outline-offset:1px}
 </x-dc></template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { step: 1, loc: 'Destiny Central', time: '9:00 AM', date: 'Dec 7', with: 'Just me', kids: false, faq: 0 }; }
+  constructor(props) { super(props); this.state = { step: 1, loc: 'Destiny Central', time: '10:00 AM', date: 'Dec 7', with: 'Just me', kids: false, faq: 0 }; }
   renderVals() {
     const chip = (on) => 'min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; ' + (on ? 'background: #15110F; color: #FFFFFF; border: 1.5px solid #15110F;' : 'background: #FFFFFF; color: #15110F; border: 1.5px solid #E2D9D3;');
     const mk = (key, arr) => arr.map((v) => ({ label: v, pressed: this.state[key] === v ? 'true' : 'false', style: chip(this.state[key] === v), pick: () => this.setState({ [key]: v }) }));
@@ -146,7 +146,7 @@ class Component extends DCLogic {
       step1: s === 1, step2: s === 2, step3: s === 3,
       bar1: bar(s >= 1), bar2: bar(s >= 2), bar3: bar(s >= 3),
       locs: mk('loc', ['Destiny Central', 'Destiny North', 'Destiny South', 'Online']),
-      times: mk('time', ['9:00 AM', '2:00 PM']),
+      times: mk('time', ['10:00 AM', '1:00 PM']),
       dates: mk('date', ['Dec 7', 'Dec 14', 'Dec 21', 'Dec 28']),
       withs: mk('with', ['Just me', 'A friend', 'My family', 'A group']),
       kids: this.state.kids,

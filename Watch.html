@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Destiny Church · Watch</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Destiny Church: a church for students, young professionals and anyone figuring out life with Jesus. Quezon City + 9 locations.">
+<meta name="description" content="Watch Sunday services, prayer meetings and teachings from Destiny Church PH, synced from our YouTube channel.">
 <link rel="icon" href="assets/logo.webp">
 <style>x-dc{display:none}
 @media (max-width: 900px){
@@ -39,69 +39,88 @@ input:focus{outline:3px solid #F25C3B;outline-offset:1px}
           <span style="font-size: 14px; color: #A39B97;"><a href="index.html" style="color: #A39B97;">Home</a> / Watch</span>
           <h1 style="margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1;">Messages</h1>
         </div>
-        <span style="display: inline-flex; align-items: center; gap: 10px; background: rgba(242,92,59,0.14); border: 1px solid rgba(242,92,59,0.4); border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 600;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F25C3B;"></span>Next livestream: Sunday 9:00 AM</span>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
-        <div style="flex: 3 1 560px; min-width: 0; position: relative; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: #000000;">
-          <img src="{{ cur.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.75;">
-          <sc-if value="{{ notPlaying }}" hint-placeholder-val="{{ true }}">
-            <button type="button" onClick="{{ play }}" aria-label="Play message" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 96px; height: 96px; border-radius: 50%; border: none; background: #F25C3B; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="#15110F" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg>
-            </button>
-          </sc-if>
-          <sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}">
-            <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%); display: flex; align-items: center; gap: 14px;">
-              <button type="button" onClick="{{ play }}" aria-label="Pause" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="#15110F" aria-hidden="true"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg></button>
-              <span style="flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.3); position: relative;"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 28%; border-radius: 4px; background: #F25C3B;"></span></span>
-              <span style="font-size: 13px; font-weight: 600;">11:42 / {{ cur.len }}</span>
-            </div>
-          </sc-if>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="{{ liveUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; background: #F25C3B; color: #15110F; text-decoration: none; border-radius: 999px; padding: 12px 18px; font-size: 15px; font-weight: 800;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #15110F;"></span>Watch live on YouTube</a>
+          <a href="{{ subUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; border: 1.5px solid rgba(255,255,255,0.3); color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 11px 18px; font-size: 15px; font-weight: 700;">Subscribe</a>
         </div>
-        <div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
-          <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #FFB79E;">{{ cur.series }}</span>
-          <h2 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">{{ cur.title }}</h2>
-          <span style="font-size: 15px; color: #C9C2BE;">{{ cur.speaker }} · {{ cur.date }} · {{ cur.len }}</span>
-          <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C2BE;">{{ cur.desc }}</p>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap; padding-top: 6px;">
-            <a href="#" style="border: 1.5px solid rgba(255,255,255,0.3); color: #FFFFFF; text-decoration: none; padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;">Sermon notes (PDF)</a>
-            <a href="https://podcasts.apple.com/ph/podcast/sermons-destiny-church-ph/id1272045867" style="border: 1.5px solid rgba(255,255,255,0.3); color: #FFFFFF; text-decoration: none; padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;">Listen on podcast</a>
+      </div>
+
+      <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+        <div style="aspect-ratio: 16 / 9; max-height: 560px; border-radius: 24px; background: #2A2421; display: flex; align-items: center; justify-content: center; color: #A39B97; font-size: 16px;">Loading the latest messages…</div>
+      </sc-if>
+
+      <sc-if value="{{ hasCur }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+          <div style="flex: 3 1 560px; min-width: 0; position: relative; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: #000000;">
+            <sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}">
+              <iframe src="{{ embedUrl }}" title="{{ cur.title }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"></iframe>
+            </sc-if>
+            <sc-if value="{{ notPlaying }}" hint-placeholder-val="{{ true }}">
+              <button type="button" onClick="{{ play }}" aria-label="Play {{ cur.topic }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: none; padding: 0; background: #000000; cursor: pointer;">
+                <img src="{{ cur.big }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+                <span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 96px; height: 96px; border-radius: 50%; background: #F25C3B; display: flex; align-items: center; justify-content: center;">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="#15110F" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg>
+                </span>
+              </button>
+            </sc-if>
+          </div>
+          <div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+            <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #FFB79E;">{{ cur.kicker }}</span>
+            <h2 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">{{ cur.topic }}</h2>
+            <span style="font-size: 15px; color: #C9C2BE;">{{ cur.meta }}</span>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9C2BE; white-space: pre-line; max-height: 140px; overflow: hidden;">{{ cur.desc }}</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; padding-top: 6px;">
+              <a href="{{ cur.ytUrl }}" target="_blank" rel="noopener" style="border: 1.5px solid rgba(255,255,255,0.3); color: #FFFFFF; text-decoration: none; padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;">Open on YouTube</a>
+              <a href="https://podcasts.apple.com/ph/podcast/sermons-destiny-church-ph/id1272045867" target="_blank" rel="noopener" style="border: 1.5px solid rgba(255,255,255,0.3); color: #FFFFFF; text-decoration: none; padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;">Listen on podcast</a>
+            </div>
           </div>
         </div>
-      </div>
+      </sc-if>
+
+      <sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}">
+        <div style="border-radius: 24px; background: #2A2421; padding: 40px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start;">
+          <strong style="font-size: 22px;">We couldn't load the latest videos right now.</strong>
+          <span style="font-size: 16px; color: #C9C2BE;">You can watch every service directly on our YouTube channel.</span>
+          <a href="{{ subUrl }}" target="_blank" rel="noopener" style="background: #F25C3B; color: #15110F; text-decoration: none; padding: 13px 20px; border-radius: 999px; font-weight: 800; font-size: 15px;">Go to YouTube</a>
+        </div>
+      </sc-if>
     </div>
   </section>
 
   <section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 104px; display: flex; flex-direction: column; gap: 28px;">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
-      <h2 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em;">Browse the library</h2>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <h2 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em;">Recent videos</h2>
+        <span style="font-size: 14px; color: #5F5753;">{{ syncLabel }}</span>
+      </div>
       <label style="flex: 0 1 360px; display: flex; align-items: center; gap: 10px; border: 1.5px solid #E2D9D3; border-radius: 999px; padding: 0 18px; min-height: 50px;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5753" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Search messages</span>
-        <input type="search" value="{{ q }}" onChange="{{ onSearch }}" placeholder="Search by title or speaker" style="flex: 1; border: none; outline: none; font: inherit; font-size: 16px; background: transparent; min-width: 0;">
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Search videos</span>
+        <input type="search" value="{{ q }}" onChange="{{ onSearch }}" placeholder="Search by title, topic or speaker" style="flex: 1; border: none; outline: none; font: inherit; font-size: 16px; background: transparent; min-width: 0;">
       </label>
     </div>
-    <div role="group" aria-label="Filter by series" style="display: flex; gap: 8px; flex-wrap: wrap;">
+    <div role="group" aria-label="Filter by type" style="display: flex; gap: 8px; flex-wrap: wrap;">
       <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
         <button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
       </sc-for>
     </div>
     <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
-      <div style="background: #FAF7F5; border-radius: 24px; padding: 40px; text-align: center; color: #5F5753; font-size: 16px;">No messages match “{{ q }}”. Try another word or series.</div>
+      <div style="background: #FAF7F5; border-radius: 24px; padding: 40px; text-align: center; color: #5F5753; font-size: 16px;">No videos match your search. Try another word or category.</div>
     </sc-if>
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px 24px;">
       <sc-for list="{{ list }}" as="s" hint-placeholder-count="6">
-        <button type="button" onClick="{{ s.pick }}" style="text-align: left; background: transparent; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 12px;">
-          <span style="position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden;">
-            <img src="{{ s.img }}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-            <span style="position: absolute; right: 12px; bottom: 12px; background: rgba(21,17,15,0.75); color: #FFFFFF; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700;">{{ s.len }}</span>
+        <button type="button" onClick="{{ s.pick }}" style="text-align: left; background: transparent; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 10px;">
+          <span style="position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #EDE7E3;">
+            <img src="{{ s.thumb }}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;">
             <sc-if value="{{ s.isCur }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 12px; top: 12px; background: #F25C3B; color: #15110F; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800;">NOW PLAYING</span></sc-if>
           </span>
-          <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #B93D12;">{{ s.series }}</span>
-          <strong style="font-size: 18px; line-height: 1.3;">{{ s.title }}</strong>
-          <span style="font-size: 14px; color: #5F5753;">{{ s.speaker }} · {{ s.date }}</span>
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #B93D12;">{{ s.kicker }}</span>
+          <strong style="font-size: 18px; line-height: 1.3;">{{ s.topic }}</strong>
+          <span style="font-size: 14px; color: #5F5753;">{{ s.meta }}</span>
         </button>
       </sc-for>
     </div>
+    <a href="{{ allUrl }}" target="_blank" rel="noopener" style="align-self: center; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 1.5px solid #15110F; color: #15110F; text-decoration: none; font-weight: 700; font-size: 16px;">See all videos on YouTube</a>
   </section>
 
   <dc-import name="Footer" hint-size="100%,520px"></dc-import>
@@ -109,37 +128,59 @@ input:focus{outline:3px solid #F25C3B;outline-offset:1px}
 </x-dc></template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { cur: 's1', series: 'All', q: '', playing: false }; }
+  constructor(props) {
+    super(props);
+    let v = null;
+    try { v = new URLSearchParams(window.location.search).get('v'); } catch (e) {}
+    this.state = { data: null, failed: false, cur: v, cat: 'All', q: '', playing: !!v };
+  }
+  componentDidMount() {
+    fetch('data/videos.json', { cache: 'no-cache' })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((data) => this.setState({ data }))
+      .catch(() => this.setState({ failed: true }));
+  }
   renderVals() {
-    const I = { stage: 'assets/worship-stage.jpg', bible: 'assets/bible-hands.jpg', coffee: 'assets/bible-coffee.jpg', night: 'assets/youth-night.jpg', hero: 'assets/hero-worship.jpg', summit: 'assets/summit.jpg', notes: 'assets/notes-bible.jpg', sunset: 'assets/sunset-reflect.jpg', concert: 'assets/concert.jpg' };
-    const all = [
-      { id: 's1', series: 'UNSHAKEABLE', title: 'Part 3: Faith Under Pressure', speaker: 'Ptr. [Name]', date: 'Nov 23, 2026', len: '42:18', img: I.stage, desc: 'What do you hold onto when deadlines, exams and family pressure all hit at once?' },
-      { id: 's2', series: 'UNSHAKEABLE', title: 'Part 2: Anchored in Identity', speaker: 'Ptr. [Name]', date: 'Nov 16, 2026', len: '39:05', img: I.hero, desc: 'Your job title and GPA are not who you are. Finding identity in Christ first.' },
-      { id: 's3', series: 'UNSHAKEABLE', title: 'Part 1: A Kingdom That Cannot Be Shaken', speaker: 'Ptr. [Name]', date: 'Nov 9, 2026', len: '44:51', img: I.summit, desc: 'Hebrews 12 and the hope that holds when everything else moves.' },
-      { id: 's4', series: 'WORK + WORSHIP', title: 'Your 9-to-5 Is Holy Ground', speaker: '[Guest Speaker]', date: 'Oct 26, 2026', len: '37:40', img: I.coffee, desc: 'For young professionals: bringing Jesus into the office without being weird about it.' },
-      { id: 's5', series: 'WORK + WORSHIP', title: 'Ambition vs. Calling', speaker: 'Ptr. [Name]', date: 'Oct 19, 2026', len: '41:12', img: I.notes, desc: 'Is it wrong to want more? A conversation about drive, purpose and rest.' },
-      { id: 's6', series: 'CAMPUS NIGHTS', title: 'Lonely in a Crowd', speaker: '[SOD Director]', date: 'Oct 8, 2026', len: '33:27', img: I.night, desc: 'From SOD Bible Study: what to do when you feel unseen at school.' },
-      { id: 's7', series: 'CAMPUS NIGHTS', title: 'Pressure, Grades and Grace', speaker: '[SOD Director]', date: 'Sep 24, 2026', len: '35:02', img: I.concert, desc: 'How to fail an exam and still know you are loved.' },
-      { id: 's8', series: 'CROSS EXAMINED', title: 'The Case of the Risen Christ', speaker: 'Ptr. [Name]', date: 'Apr 5, 2026', len: '46:30', img: I.bible, desc: '1 Corinthians 15:13-19. If Christ has not been raised, our faith is futile. But He has.' },
-      { id: 's9', series: 'CROSS EXAMINED', title: 'Witnesses at the Tomb', speaker: 'Ptr. [Name]', date: 'Mar 29, 2026', len: '40:44', img: I.sunset, desc: 'Weighing the evidence of the first Easter morning.' }
-    ];
-    const seriesList = ['All', 'UNSHAKEABLE', 'WORK + WORSHIP', 'CAMPUS NIGHTS', 'CROSS EXAMINED'];
-    const chips = seriesList.map((sr) => {
-      const on = this.state.series === sr;
-      return { label: sr === 'All' ? 'All series' : sr.charAt(0) + sr.slice(1).toLowerCase(), pressed: on ? 'true' : 'false', pick: () => this.setState({ series: sr }),
+    const data = this.state.data;
+    const channelUrl = (data && data.channel && data.channel.url) || 'https://www.youtube.com/@DESTINYCHURCHPH';
+    const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } };
+    const all = ((data && data.videos) || []).map((v) => ({
+      ...v,
+      kicker: (v.label || v.type).toUpperCase(),
+      meta: [v.speaker, fmtDate(v.published), v.views ? v.views.toLocaleString('en-US') + ' views' : ''].filter(Boolean).join(' · '),
+      desc: v.description && v.description !== v.title ? v.description : '',
+      big: 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg',
+      ytUrl: 'https://www.youtube.com/watch?v=' + v.id
+    }));
+    const order = ['All', 'Sunday Services', 'Prayer Meetings', 'Teachings', 'Young Pros', 'Students', 'Worship'];
+    const present = order.filter((t) => t === 'All' || all.some((v) => v.type === t));
+    const chips = present.map((t) => {
+      const on = this.state.cat === t;
+      return { label: t === 'All' ? 'All videos' : t, pressed: on ? 'true' : 'false', pick: () => this.setState({ cat: t }),
         style: 'min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; ' + (on ? 'background: #15110F; color: #FFFFFF; border: 1.5px solid #15110F;' : 'background: #FFFFFF; color: #15110F; border: 1.5px solid #E2D9D3;') };
     });
     const q = this.state.q.trim().toLowerCase();
-    const list = all.filter((s) => (this.state.series === 'All' || s.series === this.state.series) && (!q || (s.title + ' ' + s.speaker + ' ' + s.series).toLowerCase().includes(q)))
-      .map((s) => ({ ...s, isCur: s.id === this.state.cur, pick: () => this.setState({ cur: s.id, playing: false }) }));
-    const cur = all.find((s) => s.id === this.state.cur) || all[0];
+    const curVid = all.find((v) => v.id === this.state.cur) || all.find((v) => v.type === 'Sunday Services') || all[0] || null;
+    const list = all
+      .filter((v) => (this.state.cat === 'All' || v.type === this.state.cat) && (!q || (v.title + ' ' + v.speaker + ' ' + v.description).toLowerCase().includes(q)))
+      .map((v) => ({ ...v, isCur: !!curVid && v.id === curVid.id, pick: () => { this.setState({ cur: v.id, playing: true }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} } }));
+    const updated = data && data.updated ? new Date(data.updated) : null;
     return {
-      cur, chips, list, q: this.state.q,
-      empty: list.length === 0,
+      loading: !data && !this.state.failed,
+      failed: this.state.failed,
+      hasCur: !!curVid,
+      cur: curVid || {},
       playing: this.state.playing,
       notPlaying: !this.state.playing,
-      play: () => this.setState({ playing: !this.state.playing }),
-      onSearch: (e) => this.setState({ q: e.target.value })
+      play: () => this.setState({ playing: true }),
+      embedUrl: curVid ? 'https://www.youtube-nocookie.com/embed/' + curVid.id + '?autoplay=1&rel=0&modestbranding=1' : '',
+      chips, list, q: this.state.q,
+      empty: !!data && list.length === 0,
+      onSearch: (e) => this.setState({ q: e.target.value }),
+      liveUrl: channelUrl + '/live',
+      subUrl: channelUrl + '?sub_confirmation=1',
+      allUrl: channelUrl + '/videos',
+      syncLabel: updated ? 'Synced automatically from YouTube · updated ' + updated.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'Synced automatically from our YouTube channel'
     };
   }
 }

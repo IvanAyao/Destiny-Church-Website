@@ -10,8 +10,8 @@
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
   var EVENTS = { onclick: 'onClick', onchange: 'onChange', onsubmit: 'onSubmit', oninput: 'onInput', onkeydown: 'onKeyDown', onfocus: 'onFocus', onblur: 'onBlur', onmouseenter: 'onMouseEnter', onmouseleave: 'onMouseLeave' };
-  var RENAME = { 'class': 'className', 'for': 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', colspan: 'colSpan', rowspan: 'rowSpan', autocomplete: 'autoComplete', autofocus: 'autoFocus', crossorigin: 'crossOrigin', srcset: 'srcSet' };
-  var BOOL = { required: 1, checked: 1, disabled: 1, selected: 1, multiple: 1, autofocus: 1, readonly: 1, hidden: 1, open: 1 };
+  var RENAME = { 'class': 'className', 'for': 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', colspan: 'colSpan', rowspan: 'rowSpan', autocomplete: 'autoComplete', autofocus: 'autoFocus', crossorigin: 'crossOrigin', srcset: 'srcSet', allowfullscreen: 'allowFullScreen', frameborder: 'frameBorder', referrerpolicy: 'referrerPolicy' };
+  var BOOL = { required: 1, checked: 1, disabled: 1, selected: 1, multiple: 1, autofocus: 1, readonly: 1, hidden: 1, open: 1, allowfullscreen: 1 };
 
   function DCLogic(props) { R.Component.call(this, props); }
   DCLogic.prototype = Object.create(R.Component.prototype);
